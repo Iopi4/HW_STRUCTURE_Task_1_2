@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import ru.netology.service.CustomsService;
 
 public class Main {
     public static void main (String[] args){
@@ -8,13 +9,7 @@ public class Main {
         int valuePrice = scanner.nextInt();
         System.out.println("Введите вес товара (в кг.): ");
         int valueWeight = scanner.nextInt();
-        int dutyCalculate = calculateCustoms(valuePrice, valueWeight);
+        int dutyCalculate = CustomsService.calculateCustoms(valuePrice, valueWeight);
         System.out.println("Размер пошлины (в руб.) составит: " + dutyCalculate);
-    }
-    //Cтатический метод для расчёта пошлины
-    public static int calculateCustoms(int price, int weight){
-        double dutyPrice = (double) price/100; //Пошлина за цену равна 1 копейка за каждый рубль цены товара
-        int dutyWeight = weight * 100; //пошлина за вес равна 100 рублей за каждый килограмм товара
-        return (int)dutyPrice + dutyWeight;
     }
 }
